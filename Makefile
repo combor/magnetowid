@@ -22,8 +22,8 @@ package-smoke:
 	MAGNETOWID_SMOKE_DIST=$(CURDIR)/dist go test -count=1 -timeout 30m -run TestPackageService ./cmd/magnetowid
 
 # Requires Linux, Docker, and ffmpeg with libx264.
-SONARR_IMAGE ?= lscr.io/linuxserver/sonarr:4.0.20.3014-ls6@sha256:339814bbf50599ac3b59077c252f29833d0138b59a062d0e82ce37bdc7f04f86
-RADARR_IMAGE ?= lscr.io/linuxserver/radarr:7.0.3.10918-ls328@sha256:044788f5508b7f67a3e0368cdd142c77c4d4cd5aec2efaba53e1a68b6b6231e7
+SONARR_IMAGE ?= lscr.io/linuxserver/sonarr:4.0.20.3014-ls7@sha256:5c943771636f8f13b833efc0eae81b9373737435a262503a29157842c052ed0b
+RADARR_IMAGE ?= lscr.io/linuxserver/radarr:7.0.3.10918-ls329@sha256:77dff080a4596fc5d13ed3af0753aa34747d7b600b8d7b831b6f5bb9e1cbeb9b
 integration:
 	MAGNETOWID_SONARR_IMAGE=$(SONARR_IMAGE) MAGNETOWID_RADARR_IMAGE=$(RADARR_IMAGE) \
 		go test -count=1 -timeout 20m -v -run TestSonarrAndRadarr ./cmd/magnetowid
