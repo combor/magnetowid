@@ -1,6 +1,6 @@
 module github.com/combor/magnetowid
 
-go 1.27.4
+go 1.27.5
 
 require (
 	go.etcd.io/bbolt v1.5.0
