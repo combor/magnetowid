@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # golang:1.27.5-trixie; keep in sync with go.mod.
-FROM --platform=$BUILDPLATFORM golang@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c AS build
+FROM --platform=$BUILDPLATFORM golang@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS build
 
 WORKDIR /src
 
@@ -19,8 +19,8 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags "-s -w -X main.version=$VERSION" -o /magnetowid ./cmd/magnetowid
 
-# alpine:3.25.0 supplies ffmpeg's runtime dependencies.
-FROM alpine@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+# alpine:3.25.1 supplies ffmpeg's runtime dependencies.
+FROM alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 LABEL org.opencontainers.image.title="magnetowid" \
       org.opencontainers.image.description="Downloads movies and series from video-on-demand sites for Sonarr and Radarr." \
